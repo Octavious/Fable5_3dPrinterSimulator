@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Printer Simulator</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='13' font-size='13'%3E%E2%AC%A2%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <header id="header">
+    <div id="title">
+      <span class="logo">⬢</span>
+      <h1>3D Printer Simulator</h1>
+    </div>
+    <div id="header-controls">
+      <button id="btn-open" class="btn btn-primary">Open STL…</button>
+      <input type="file" id="file-input" accept=".stl" hidden />
+      <label class="field">
+        Layer height
+        <select id="layer-height">
+          <option value="0.1">0.10 mm</option>
+          <option value="0.2" selected>0.20 mm</option>
+          <option value="0.3">0.30 mm</option>
+        </select>
+      </label>
+      <label class="field">
+        Infill
+        <select id="infill">
+          <option value="0">0 %</option>
+          <option value="0.1">10 %</option>
+          <option value="0.2" selected>20 %</option>
+          <option value="0.4">40 %</option>
+          <option value="1">100 %</option>
+        </select>
+      </label>
+      <label class="field">
+        Sample
+        <select id="sample-select">
+          <option value="">— load sample —</option>
+          <option value="/samples/cube20-binary.stl">Cube 20 mm (binary)</option>
+          <option value="/samples/cube20-ascii.stl">Cube 20 mm (ASCII)</option>
+          <option value="/samples/cube-offset.stl">Offset cube</option>
+          <option value="/samples/openbox.stl">Open box (broken)</option>
+          <option value="/samples/bigbox.stl">Oversized box</option>
+          <option value="/samples/tower.stl">Twisted tower</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main id="layout">
+    <aside id="report-panel">
+      <h2>Model Analysis</h2>
+      <div id="report-empty" class="muted">Open an STL file to analyze it.</div>
+      <div id="report-content" hidden>
+        <table class="stats">
+          <tr><td>File</td><td id="stat-file">–</td></tr>
+          <tr><td>Dimensions</td><td id="stat-dims">–</td></tr>
+          <tr><td>Triangles</td><td id="stat-tris">–</td></tr>
+          <tr><td>Volume</td><td id="stat-volume">–</td></tr>
+          <tr><td>Surface area</td><td id="stat-area">–</td></tr>
+          <tr><td>Est. material</td><td id="stat-material">–</td></tr>
+          <tr><td>Layers</td><td id="stat-layers">–</td></tr>
+          <tr><td>Est. print time</td><td id="stat-time">–</td></tr>
+        </table>
+        <h3>Printability</h3>
+        <ul id="checks" class="checks"></ul>
+        <button id="btn-center" class="btn" hidden>⌖ Center on bed &amp; drop to Z=0</button>
+        <button id="btn-slice" class="btn btn-primary">Slice &amp; Prepare Print ▸</button>
+      </div>
+    </aside>
+
+    <div id="viewport-wrap">
+      <canvas id="viewport"></canvas>
+      <div id="camera-buttons">
+        <button class="btn cam-btn" data-cam="front" title="Front view">Front</button>
+        <button class="btn cam-btn" data-cam="top" title="Top view">Top</button>
+        <button class="btn cam-btn" data-cam="iso" title="Isometric view">Iso</button>
+        <button class="btn cam-btn" id="btn-follow" title="Follow the nozzle">Follow</button>
+      </div>
+      <div id="drop-overlay" hidden><div>Drop STL file here</div></div>
+      <div id="progress-overlay" hidden>
+        <div class="progress-box">
+          <div id="progress-label">Slicing…</div>
+          <div class="progress-track"><div id="progress-bar"></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="playback-bar" class="disabled">
+    <button id="btn-restart" class="btn icon" title="Restart">⏮</button>
+    <button id="btn-play" class="btn icon" title="Play / Pause">▶</button>
+    <label class="field speed-field">
+      <span id="speed-label">8×</span>
+      <input type="range" id="speed-slider" min="0" max="100" value="45" />
+    </label>
+    <input type="range" id="scrubber" min="0" max="10000" value="0" />
+    <span id="progress-pct" class="readout">0%</span>
+    <span id="layer-indicator" class="readout">Layer – / –</span>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
